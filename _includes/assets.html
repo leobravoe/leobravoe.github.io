@@ -213,6 +213,43 @@
         object-fit: contain;
     }
 
+    /* Telas médias em diante: todos os cartões com a mesma altura. A imagem preenche
+       a altura fixa e o texto é limitado em linhas para caber nela. */
+    @media (min-width: 768px) {
+        .cartao-trabalho > .row {
+            height: 16rem;
+        }
+
+        .cartao-trabalho img {
+            aspect-ratio: auto;
+        }
+
+        .cartao-trabalho .col-md-4 > a {
+            display: block;
+            height: 100%;
+        }
+
+        .cartao-trabalho .card-body > p.small,
+        .cartao-trabalho .card-title,
+        .cartao-trabalho .card-text {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cartao-trabalho .card-body > p.small {
+            -webkit-line-clamp: 1;
+        }
+
+        .cartao-trabalho .card-title {
+            -webkit-line-clamp: 2;
+        }
+
+        .cartao-trabalho .card-text {
+            -webkit-line-clamp: 3;
+        }
+    }
+
     /* Atributos width/height evitam layout shift; height:auto mantem a proporcao */
     .carousel-item img {
         height: auto;
